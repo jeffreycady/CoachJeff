@@ -12,6 +12,7 @@
 ## Tools
 
 - [Ultra Event Readiness & Risk Assessment](https://uera.jcady.org/): ten checkpoints (terrain, environment, gear, fueling, training, safety and more) for ultra races and multi-day hikes
+- [Half marathon to 100 miles build](https://races.jcady.org/half-to-100/): a slow, healthy build in six steps over two to three years, with warning signs and sources
 
 ## Related
 
