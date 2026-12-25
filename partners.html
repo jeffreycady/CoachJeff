@@ -288,6 +288,8 @@
 
 <script>
   (function(){
+    // Formspree sends people back to this page with ?sent=true. Then the thank-you shows in place of the form,
+    // and the address is tidied up. index.html does the same for its contact form.
     var next = document.getElementById('ap-next');
     if(next) next.value = window.location.origin + window.location.pathname + '?sent=true#apply';
     if(window.location.search.indexOf('sent=true') !== -1){

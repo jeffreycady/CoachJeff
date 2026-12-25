@@ -451,6 +451,7 @@
 </footer>
 
 <script>
+  // The ring icons: data-ring holds the color, waypointIcon() is in theme.js.
   document.querySelectorAll('.ring[data-ring]').forEach(el=>{
     el.innerHTML = waypointIcon(el.dataset.ring, 44);
   });
@@ -464,6 +465,8 @@
     var grid = document.getElementById('partnerGrid');
     if(!grid || !window.fetch) return;
     var BASE = 'https://uera.jcady.org/';
+    // The list comes from another site, so nothing in it is trusted: links must be https, logos must sit in
+    // UERA's partners/ folder, and text is added as text, never as HTML.
     var okUrl = /^https:\/\//, okLogo = /^partners\/[a-z0-9-]+\.(png|svg|webp|jpe?g)$/, okSlug = /^[a-z][a-z0-9-]{1,30}$/;
     function el(tag, cls, text){ var e=document.createElement(tag); if(cls) e.className=cls; if(text) e.textContent=text; return e; }
     function link(href, text){ var a=el('a',null,text); a.href=href; a.target='_blank'; a.rel='noopener'; return a; }

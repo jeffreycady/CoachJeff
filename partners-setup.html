@@ -217,6 +217,12 @@
 <script>
 (function(){
   // Address of the Cloudflare Worker that handles setup (set after deploying it).
+  // NOT SWITCHED ON. While the address below still holds REPLACE_, the page only shows "email us" and stops
+  // there. Everything after that needs a setup service that doesn't exist yet. It would answer three calls:
+  //   GET  /api/session?session_id=  after a purchase: is it paid, and is it already set up?
+  //   GET  /api/manage?token=        a coach coming back to change their branding
+  //   POST /api/claim                saves the form and publishes the link
+  // build-site.mjs finds this address by the name PARTNER_API and allows it in the site's security policy.
   var PARTNER_API = 'https://uera-partners.REPLACE_ACCOUNT.workers.dev';
   var q = new URLSearchParams(window.location.search);
   var sessionId = q.get('session_id'), manageToken = q.get('manage');
@@ -269,6 +275,7 @@
 
   form.addEventListener('submit', function(e){
     e.preventDefault();
+    // These checks only help the person filling in the form. The service must check everything again.
     var problems = [], f = $('f-logo').files && $('f-logo').files[0];
     var name = $('f-name').value.trim(), url = $('f-url').value.trim(), blurb = $('f-blurb').value.trim(), slug = $('f-slug').value.trim().toLowerCase();
     if(name.length < 2) problems.push('Enter your name or business name.');

@@ -161,10 +161,15 @@
 <div id="qb-content" class="qb-content"></div>
 
 <script>
+// Every UERA question, answer and source, read from the question file in UERA's repository on GitHub while
+// the page is open. To change what stands here, change that file, not this page. The steps, at the bottom:
+// parseCSV (text to rows), groupData (rows to checkpoints and event types), render (draws it all at once),
+// attachSearch (the search box and the three filters, which only hide and show what is already drawn).
 const CSV_URL = 'https://raw.githubusercontent.com/jeffreycady/Ultra-Event-Readiness-and-Risk-Assessment/main/questions-and-learning-links.csv';
 
 const CATEGORY_ORDER = ['terrain','environment','gear','nutrition','training','medical','safety','logistics','mental','recovery'];
 
+// framework.html has its own copy of this reader: fix a reading problem in both.
 function parseCSV(text){
   const rows = [];
   let row = [], field = '', inQuotes = false;
@@ -204,6 +209,8 @@ function escapeHtml(s){
   }[c]));
 }
 
+// One checkpoint holds "variants": the questions everyone gets (empty key) and the extra ones for an event
+// type or a first event. The "Row Type" column says what each row is.
 function groupData(records){
   // structure: { [categoryId]: { name, variants: { [variantKey]: {label, questions:[], actions:[], article, video} } } }
   const cats = {};
@@ -257,6 +264,7 @@ function render(cats){
     html += `<div class="qb-cat" data-cat="${cid}"><h2>${escapeHtml(cat.name)}</h2>`;
     Object.keys(cat.variants).forEach(vkey => {
       const v = cat.variants[vkey];
+      // Which event type a group belongs to, for the event filter. Empty means it is for everyone.
       const FIRST = {firstUltraExtra:'ultra', firstHikeExtra:'hike', firstMountaineeringExtra:'mountaineering', firstSkimoExtra:'skimo'};
       const disc = FIRST[vkey] || (['ultra','hike','mountaineering','skimo'].indexOf(vkey) >= 0 ? vkey : '');
       html += `<div class="qb-variant" data-disc="${disc}">`;
@@ -329,6 +337,7 @@ function attachSearch(cats){
   });
   function apply(){
     const term = input.value.trim().toLowerCase();
+    // All filters must agree. A group or checkpoint with nothing left to show is hidden as a whole.
     const disc = sel.value, cat = catSel.value, res = resSel.value;
     document.querySelectorAll('.qb-cat').forEach(c => {
       const catOk = !cat || c.dataset.cat === cat;
