@@ -4,7 +4,7 @@
   // The bare jcady.org and http:// addresses are sent on by redirect rules on the zone.
   "name": "www-jcady-org",
   "compatibility_date": "2026-12-01",
-  "workers_dev": true,
+  "workers_dev": false,
   "preview_urls": false,
   "routes": [{ "pattern": "www.jcady.org/*", "zone_name": "jcady.org" }],
   "assets": {
