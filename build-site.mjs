@@ -69,6 +69,7 @@ const policy = [
   "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
   "font-src 'self' https://fonts.gstatic.com",
   ['img-src', "'self'", 'data:', 'blob:', COUNTER, ...IMG].join(' '),
+  "media-src 'self' blob:",
   ['connect-src', "'self'", COUNTER, ...CONNECT, ...apis].join(' '),
   ['worker-src', cdn.size ? "'self' blob:" : "'self'"].join(' '),
   "form-action 'self' https://formspree.io",
