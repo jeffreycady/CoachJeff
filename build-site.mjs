@@ -24,7 +24,7 @@ const CONNECT = ['https://uera.jcady.org', 'https://raw.githubusercontent.com'];
 const EXTRA_HEADERS = {};
 
 // ---- What gets published ----
-const TYPES = /\.(html|css|svg|png|jpe?g|webp|ico|txt|xml|pdf|woff2?)$/;
+const TYPES = /\.(html|css|svg|png|jpe?g|webp|ico|txt|xml|pdf|woff2?|mp4)$/;
 const ALSO = new Set(['theme.js', 'partners/partners.json']);
 const SKIP_DIRS = new Set(['dist', 'docs', 'node_modules']);
 

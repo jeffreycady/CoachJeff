@@ -6,6 +6,7 @@
 
 - [Coaching](https://www.jcady.org/): about Jeff and his coaching
 - [The UERA framework](https://www.jcady.org/framework.html): the scoring math, why checkpoints differ by discipline, and the sources behind every question
+- [How to use UERA](https://www.jcady.org/guide.html): a guide for runners and coaches, with a worked example and a short captioned video
 - [Every question, answer and source](https://www.jcady.org/questions.html): the complete UERA question set
 - [For coaches](https://www.jcady.org/partners.html): a branded UERA link with the coach's logo on the start page, results and PDF report
 

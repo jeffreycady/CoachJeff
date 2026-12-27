@@ -13,6 +13,7 @@ It is plain HTML, CSS and a little JavaScript. There is no server code, no datab
 |---|---|
 | The coach's story, approach, prices, contact form | `index.html` |
 | How UERA scores | `framework.html` |
+| How to use UERA, for runners and coaches | `guide.html` (video `uera-guide.mp4`) |
 | UERA's questions, answers, sources and the source table | Not here. They are read live from the question file in the [UERA repository](https://github.com/jeffreycady/Ultra-Event-Readiness-and-Risk-Assessment) |
 | The listed coach partners | Not here. `partners/partners.json` in the UERA repository |
 | What a branded link is, for coaches | `partners.html` |

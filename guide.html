@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>How to Use UERA: A Guide for Runners and Coaches | Jeff Cady</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta name="description" content="How to take the Ultra Event Readiness &amp; Risk Assessment, read the results, pick what to work on first, and use it with an athlete you coach. With a worked example.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;700;800&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="theme.css">
+<script src="theme.js"></script>
+<style>
+  :root{--link:#9C3F17;}
+  .g-hero{background:var(--pine);color:var(--cream);padding:64px 0 52px;position:relative;overflow:hidden;}
+  .g-hero::before{content:'';position:absolute;inset:0;background-image:var(--contour-pattern);background-size:600px;opacity:0.08;pointer-events:none;}
+  .g-hero .wrap{position:relative;}
+  .g-back{display:inline-block;font-family:'IBM Plex Mono',monospace;font-size:13px;color:#c8b190;text-decoration:none;margin-bottom:24px;}
+  .g-back:hover{color:var(--cream);}
+  .g-hero h1{font-size:clamp(40px,8vw,66px);line-height:0.98;margin-bottom:16px;max-width:15ch;text-wrap:balance;}
+  .g-hero .lede{font-size:18px;color:#d9d2c0;max-width:56ch;margin:0;}
+  .g-hero .btn-row{margin-top:28px;}
+  .g-sec{padding:52px 0;}
+  .g-sec .wrap{max-width:760px;}
+  .g-sec h2{font-size:clamp(28px,5vw,38px);line-height:1.05;margin-bottom:12px;text-wrap:balance;}
+  .g-sec h3{font-size:clamp(21px,3.4vw,25px);font-weight:700;line-height:1.15;margin:34px 0 8px;text-wrap:balance;}
+  .g-sec p,.g-sec li{font-size:17px;line-height:1.65;max-width:66ch;}
+  .g-sec p{margin:0 0 14px;}
+  .g-sec ul,.g-sec ol{margin:0 0 16px;padding-left:22px;}
+  .g-sec li{margin-bottom:9px;}
+  .g-sec p a,.g-sec li a,.g-table a{color:var(--link);text-decoration:underline;text-underline-offset:2px;overflow-wrap:anywhere;}
+  .g-dark{background:var(--pine);color:var(--cream);}
+  .g-dark p,.g-dark li{color:#e3dccb;}
+  .g-dark h2,.g-dark h3{color:var(--cream);}
+  .g-loop{list-style:none;counter-reset:s;padding:0 !important;margin:22px 0 0 !important;}
+  .g-loop li{counter-increment:s;position:relative;padding:13px 0 13px 46px;margin:0;border-top:1px solid var(--line-soft);max-width:none;}
+  .g-loop li::before{content:counter(s);position:absolute;left:0;top:13px;width:29px;height:29px;border:1.5px solid var(--accent);color:var(--link);border-radius:50%;font:600 14px/26px 'IBM Plex Mono',monospace;text-align:center;}
+  .g-note{background:var(--paper-2);border:1px solid var(--line-soft);border-radius:var(--radius-md);padding:18px 20px;margin:20px 0;}
+  .g-note p:last-child,.g-note ul:last-child{margin-bottom:0;}
+  .g-note strong:first-child{display:block;font-family:'Big Shoulders Display',sans-serif;font-size:20px;letter-spacing:.02em;margin-bottom:4px;}
+  .g-red{border-color:var(--high);background:#f3e3d9;}
+  .g-tiers{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:18px 0;padding:0;}
+  .g-tiers div{border-radius:var(--radius-md);padding:14px 14px 12px;color:#fff;}
+  .g-tiers b{display:block;font:700 23px/1.1 'Big Shoulders Display',sans-serif;}
+  .g-tiers span{font:500 13px/1.4 'IBM Plex Mono',monospace;}
+  .g-table{width:100%;border-collapse:collapse;margin:18px 0 8px;font-size:16px;}
+  .g-table caption{text-align:left;font-size:15px;color:var(--ink-soft);padding-bottom:8px;}
+  .g-table th,.g-table td{padding:9px 8px 9px 0;border-top:1px solid var(--line-soft);text-align:left;vertical-align:middle;}
+  .g-table thead th{font:600 13px/1.3 'IBM Plex Mono',monospace;border-top:none;}
+  .g-table tbody th{font-weight:600;width:36%;}
+  .g-table .n{font-family:'IBM Plex Mono',monospace;font-variant-numeric:tabular-nums;white-space:nowrap;text-align:right;}
+  .g-bars tbody th{width:28%;}.g-bars td:nth-child(2){width:46%;}
+  .bar{display:block;height:12px;border-radius:0 4px 4px 0;min-width:2px;}
+  .lo{background:var(--low);}.mi{background:var(--mid);}.hi{background:var(--high);}
+  .g-tag{display:inline-block;background:var(--ink);color:var(--cream);font:600 12.5px/1 'IBM Plex Mono',monospace;padding:7px 10px;border-radius:6px;margin-bottom:14px;}
+  .g-shots{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:22px 0;}
+  .g-shots figure{margin:0;}
+  .g-shots img{width:100%;height:auto;border:1px solid var(--line);border-radius:var(--radius-md);}
+  .g-shots figcaption{font-size:15px;line-height:1.45;color:var(--ink-soft);margin-top:8px;}
+  .g-video{display:block;width:100%;max-width:340px;aspect-ratio:9/16;margin:20px auto 14px;border-radius:var(--radius-lg);background:#0f1812;}
+  .g-src li{font-size:15.5px;line-height:1.5;}
+  @media (max-width:560px){.g-sec{padding:42px 0;}.g-shots{grid-template-columns:1fr;}.g-shots img{max-width:320px;}.g-tiers{gap:7px;}.g-tiers div{padding:12px 10px;}.g-tiers span{font-size:12px;}}
+</style>
+</head>
+<body>
+
+<header class="g-hero">
+  <div class="wrap">
+    <a class="site-mark" href="https://www.jcady.org/" aria-label="jcady.org home"><img src="cairn.svg" alt="" width="44" height="44"></a>
+    <a class="g-back" href="index.html">&larr; Back to jcady.org</a>
+    <h1>How to use UERA</h1>
+    <p class="lede">The Ultra Event Readiness &amp; Risk Assessment asks about ten parts of getting ready for a long event and shows where you're most exposed. This guide covers what to do with it, on your own or with an athlete you coach.</p>
+    <div class="btn-row">
+      <a class="btn" href="#runners">I'm a runner</a>
+      <a class="btn ghost-dark" style="background:transparent;border:1px solid rgba(247,242,231,0.5)" href="#coaches">I'm a coach</a>
+    </div>
+  </div>
+</header>
+
+<main>
+<section class="g-sec">
+  <div class="wrap">
+    <h2>The whole method in five steps</h2>
+    <p>Workplaces teach risk assessment as a loop: <a href="https://www.hse.gov.uk/simple-health-safety/risk/steps-needed-to-manage-risk.htm" target="_blank" rel="noopener">find what could cause harm, judge it, control it, write it down, and review it</a>. A race works the same way.</p>
+    <ol class="g-loop">
+      <li><strong>Answer for today.</strong> Say what's true now, not what you plan to do.</li>
+      <li><strong>Look for serious answers first.</strong> One health or safety problem can matter more than any score.</li>
+      <li><strong>Pick up to three things.</strong> Work on them one at a time, tallest first.</li>
+      <li><strong>Save the report.</strong> The tool doesn't keep it for you.</li>
+      <li><strong>Take it again and compare.</strong> See what moved, then pick the next one.</li>
+    </ol>
+  </div>
+</section>
+
+<section class="g-sec" id="video">
+  <div class="wrap">
+    <h2>See it in one minute</h2>
+    <video class="g-video" controls playsinline preload="none" poster="uera-guide-poster.jpg" aria-label="A silent walkthrough of UERA with captions on screen"><source src="uera-guide.mp4" type="video/mp4"></video>
+    <p>There's no sound. The captions are on the screen, and everything they say is also on this page.</p>
+  </div>
+</section>
+
+<section class="g-sec" id="runners">
+  <div class="wrap">
+    <h2>For runners</h2>
+
+    <h3>When to take it</h3>
+    <ul>
+      <li><strong>First time:</strong> once you've picked the race, with weeks left to fix what you find.</li>
+      <li><strong>Again:</strong> each time you finish something from your list.</li>
+      <li><strong>Last time:</strong> about three weeks out, when there's still time for gear, food, and travel plans.</li>
+    </ul>
+    <p>Enter your race date before you start. The date decides which training questions you get. If you leave it blank, UERA assumes you're in the final three weeks. Check the race details before you begin, because changing them later means starting over.</p>
+
+    <h3>How to answer honestly</h3>
+    <ul>
+      <li><strong>"I plan to" means no.</strong> If you can't name the day you tested it, you haven't tested it.</li>
+      <li><strong>Stuck between two answers?</strong> Take the one with more risk.</li>
+      <li><strong>Use "Not applicable" only when it truly can't happen to you.</strong> The tool counts it as no risk.</li>
+      <li><strong>Don't chase a low score.</strong> A high one with weeks to go is good news, because you found it in time.</li>
+    </ul>
+    <p>Health questions deserve the most care. In a <a href="https://doi.org/10.1080/00913847.2021.2004080" target="_blank" rel="noopener">study of 133,641 Comrades ultramarathon entrants</a>, runners who reported an allergy, a lasting medical condition, or a prescription medicine had race day medical visits about 1.3 times as often. The researchers also thought some runners had left things out.</p>
+
+    <h3>How to read your results</h3>
+    <p>Every checkpoint gets a score from 0 to 100. Higher means more risk.</p>
+    <div class="g-tiers">
+      <div style="background:#41703f"><b>Low</b><span>0 to 33</span></div>
+      <div style="background:#8a6114"><b>Moderate</b><span>34 to 66</span></div>
+      <div style="background:var(--high)"><b>High</b><span>67 to 100</span></div>
+    </div>
+    <p>Read them in this order:</p>
+    <ol>
+      <li><strong>Your serious answers.</strong> A checkpoint score is an average, so one worrying answer can hide among good ones. Think back over the medical and safety questions, or open the PDF, where "Your Answers" shows each one in its own color.</li>
+      <li><strong>The ten checkpoints.</strong> The Risk Skyline shows them as peaks, and the tallest is your biggest gap. On the Readiness Radar it's the other way round, and further out is better.</li>
+      <li><strong>The overall number, last.</strong> It averages all ten, so it moves slowly even when you fix something big.</li>
+    </ol>
+    <div class="g-note g-red">
+      <strong>These answers beat the score</strong>
+      <p>If any of these is true, deal with it first, even if the checkpoint says Low:</p>
+      <ul>
+        <li>You have a heart, breathing, kidney, or other condition, and no doctor has cleared you for this event.</li>
+        <li>You need a medicine out there and haven't planned to carry it.</li>
+        <li>You've had heat illness, low sodium, or rhabdo before and changed nothing.</li>
+        <li>You're injured now, or you've been sick lately and have no plan for it.</li>
+      </ul>
+    </div>
+
+    <h3>How to pick what to work on</h3>
+    <p>The Remediation Plan lists every checkpoint that scored 34 or more, often with a long checklist. You don't need to do it all at once. Choose up to three:</p>
+    <ol>
+      <li>Anything from the red box above.</li>
+      <li>Your tallest checkpoint.</li>
+      <li>One quick fix you can finish this week, like learning the cutoffs.</li>
+    </ol>
+    <p>Write each one as something you can finish, with a day beside it. "Eat better" can't be checked off. "Try my race food on Saturday's long run and write down how my stomach felt" can.</p>
+    <p>If the fix is more training, build it slowly. Let the week's total grow by 30% at most, and your longest effort by about 10% over the longest one from the past 30 days. Both are ceilings, not goals. <a href="https://doi.org/10.1136/bjsports-2024-109380" target="_blank" rel="noopener">A study of 5,205 runners</a> found more overuse injuries when a single run went past that 10%.</p>
+
+    <h3>Save it before you close the page</h3>
+    <p>UERA doesn't store your answers. Close or reload the page and they're gone, along with your check marks. Scroll to the very bottom of the results, below the coach listings, and tap <strong>Export PDF</strong>.</p>
+    <p>Then rename the file with the day you took it. The name UERA gives it holds the race date, so two reports for one race look alike.</p>
+
+    <h3>Take it again and compare</h3>
+    <p>After you finish a fix, answer all the questions again. On the results page, tap <strong>Compare With a Previous Assessment</strong> and choose your earlier PDF. Your browser reads the file, and it isn't uploaded.</p>
+    <p>Look at the checkpoint you worked on. If it didn't move, the fix wasn't finished or wasn't the right one. In the last three weeks the training questions change, so don't compare that checkpoint's score with an earlier one.</p>
+  </div>
+</section>
+
+<section class="g-sec" id="example">
+  <div class="wrap">
+    <span class="g-tag">Example with a made up runner</span>
+    <h2>Sam gets ready for a 50K</h2>
+    <p>Sam isn't a real person. The answers are made up, and the scores are what UERA gives for them.</p>
+    <p>Twelve weeks before the race, Sam scores 39, which is Moderate.</p>
+    <table class="g-table g-bars">
+      <caption>Sam's ten checkpoints, highest risk first</caption>
+      <thead><tr><th scope="col">Checkpoint</th><th scope="col">Risk</th><th scope="col" class="n">Score</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Nutrition</th><td><span class="bar hi" style="width:67%"></span></td><td class="n">67 High</td></tr>
+        <tr><th scope="row">Logistics</th><td><span class="bar mi" style="width:58%"></span></td><td class="n">58 Mod.</td></tr>
+        <tr><th scope="row">Mental</th><td><span class="bar mi" style="width:50%"></span></td><td class="n">50 Mod.</td></tr>
+        <tr><th scope="row">Environment</th><td><span class="bar mi" style="width:47%"></span></td><td class="n">47 Mod.</td></tr>
+        <tr><th scope="row">Safety</th><td><span class="bar mi" style="width:43%"></span></td><td class="n">43 Mod.</td></tr>
+        <tr><th scope="row">Terrain</th><td><span class="bar lo" style="width:33%"></span></td><td class="n">33 Low</td></tr>
+        <tr><th scope="row">Recovery</th><td><span class="bar lo" style="width:33%"></span></td><td class="n">33 Low</td></tr>
+        <tr><th scope="row">Training</th><td><span class="bar lo" style="width:26%"></span></td><td class="n">26 Low</td></tr>
+        <tr><th scope="row">Gear</th><td><span class="bar lo" style="width:17%"></span></td><td class="n">17 Low</td></tr>
+        <tr><th scope="row">Medical</th><td><span class="bar lo" style="width:14%"></span></td><td class="n">14 Low</td></tr>
+      </tbody>
+    </table>
+
+    <h3>The trap is at the bottom of the list</h3>
+    <p>Medical is Sam's lowest score, and UERA lists it as "On track." But one of Sam's answers was "Yes, and I haven't discussed this event with a doctor." Six better answers averaged it away. That answer goes to the top.</p>
+
+    <h3>Sam's three things</h3>
+    <ol>
+      <li><strong>See the doctor.</strong> Sam books it this week and adds no training until the visit.</li>
+      <li><strong>Fix the food.</strong> Sam has a history of stomach trouble and was counting on untested aid station food. Now Sam picks a few foods and an amount per hour, tries them on every long run, and writes down what happened.</li>
+      <li><strong>Learn the cutoffs and plan drop bags.</strong> One evening with the race guide.</li>
+    </ol>
+
+    <h3>Five weeks later</h3>
+    <p>The doctor has cleared Sam, and the food plan has worked on several long runs. The drop bags still aren't done. Sam takes UERA again and compares.</p>
+    <div class="g-shots">
+      <figure><img src="uera-guide-results.jpg" width="485" height="700" alt="UERA results page showing 39 out of 100 overall risk, Moderate" loading="lazy"><figcaption>First time: 39 overall. The number alone doesn't say what to do.</figcaption></figure>
+      <figure><img src="uera-guide-focus.jpg" width="485" height="700" alt="UERA compare page: nutrition down from 67 to 22, and four checkpoints that still need focus" loading="lazy"><figcaption>Second time: Nutrition fell from 67 to 22, and the page lists what's left.</figcaption></figure>
+    </div>
+    <p>Overall, Sam went from 39 to 34. That looks small, but Sam's two biggest problems are handled. Logistics is still 58, so it's next.</p>
+  </div>
+</section>
+
+<section class="g-sec" id="coaches">
+  <div class="wrap">
+    <h2>For coaches</h2>
+    <p>The score isn't the point of doing this with an athlete. The talk it starts is. Coast Guard risk training says <a href="https://www.dco.uscg.mil/Portals/9/DCO%20Documents/National%20Strike%20Force/foscr/ASTFOSCRSeminar/Presentations/Safety/ORM-GAR.pdf" target="_blank" rel="noopener">the numbers aren't the most important part</a>, and that what matters more is a team that understands its risks and how it will handle them.</p>
+
+    <h3>Go through it together</h3>
+    <ol>
+      <li><strong>Let the athlete answer alone first.</strong> It's easier to admit a gap when nobody is watching.</li>
+      <li><strong>Write down your own guess.</strong> Before you see the results, note the three checkpoints you think are weakest.</li>
+      <li><strong>Talk about where you differ.</strong> The National Park Service teaches crews to <a href="https://www.nps.gov/subjects/policy/upload/RM-50B_Chp46_Operational_Leadership.pdf" target="_blank" rel="noopener">score separately, then discuss the gaps</a>. It also has the team look at any single high rating, not only the total.</li>
+      <li><strong>Ask for the story behind an answer.</strong> "Tell me about the last long run where you used that food" gets you further than "Are you sure?"</li>
+    </ol>
+    <p>A branded coach link puts your name on the tool. It doesn't send you anyone's answers. You see a report only if your athlete sends you the PDF.</p>
+
+    <h3>Turn the results into a plan</h3>
+    <table class="g-table">
+      <caption>One line for each thing, three lines at most. This one is Sam's.</caption>
+      <thead><tr><th scope="col">Gap</th><th scope="col">What we'll do</th><th scope="col">How we'll know</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Untested food</th><td>Same foods, every long run</td><td>Three long runs with a calm stomach</td></tr>
+        <tr><th scope="row">Cutoffs</th><td>Write a time for each aid station</td><td>Athlete can say them from memory</td></tr>
+      </tbody>
+    </table>
+    <p>Put each one inside training you've already planned where you can. If you add volume, keep the week's total within 30% and the longest effort within about 10% over the longest from the past 30 days.</p>
+
+    <h3>Compare over time</h3>
+    <ul>
+      <li>Compare a report only with an earlier one for the same kind of event.</li>
+      <li>Read the checkpoints, not only the total. Small moves can come from one changed answer.</li>
+      <li>A score that rises isn't always bad. Sometimes the athlete has learned enough to answer more honestly, so ask.</li>
+      <li>Don't rank athletes against each other. The scores weren't built for that.</li>
+    </ul>
+
+    <h3>Handle health answers with care</h3>
+    <p>The PDF holds every answer, the medical ones included.</p>
+    <ul>
+      <li>Tell the athlete that before they send it. They can choose to talk it through instead.</li>
+      <li>Ask only for what you need to coach them safely.</li>
+      <li>Don't forward it, post it, or bring it up in front of the group.</li>
+      <li>Keep it somewhere private and delete it when you no longer need it. The Federal Trade Commission gives businesses <a href="https://www.ftc.gov/business-guidance/resources/protecting-personal-information-guide-business" target="_blank" rel="noopener">the same advice</a> about personal information.</li>
+    </ul>
+
+    <h3>Know when to send them to someone else</h3>
+    <p>A coach doesn't diagnose. UESCA puts it plainly: <a href="https://uesca.com/stay-in-your-lane" target="_blank" rel="noopener">stay in your lane</a>, say you can't diagnose it, and point the athlete to someone who can.</p>
+    <ul>
+      <li><strong>Doctor:</strong> any answer from the red box, or any warning sign below.</li>
+      <li><strong>Physical therapist or sports doctor:</strong> pain that changes how they run, or keeps coming back.</li>
+      <li><strong>Dietitian:</strong> stomach trouble that practice doesn't fix, unplanned weight loss, or worry about eating.</li>
+      <li><strong>Counselor or doctor:</strong> low mood, or training that has stopped feeling like a choice.</li>
+    </ul>
+    <p>Until they've been seen, hold the training steady or ease it. Don't add to it.</p>
+
+    <div class="g-note">
+      <strong>Using it with athletes</strong>
+      <p>UERA is free for your own racing. Coaching use needs a coach license. The <a href="partners.html">coaches page</a> has the details and the branded link.</p>
+    </div>
+  </div>
+</section>
+
+<section class="g-sec g-dark" id="limits">
+  <div class="wrap">
+    <h2>What a score can't tell you</h2>
+    <ul>
+      <li><strong>It doesn't predict your race.</strong> UERA hasn't been tested against who finishes, who drops, or who gets hurt.</li>
+      <li><strong>It only knows what you tell it.</strong> Nobody checks the answers.</li>
+      <li><strong>Low doesn't mean safe.</strong> It means your answers in that part were mostly good ones.</li>
+      <li><strong>The lines between colors are choices I made.</strong> A 33 and a 34 are nearly the same. Risk research warns that <a href="https://doi.org/10.1111/j.1539-6924.2008.01030.x" target="_blank" rel="noopener" style="color:#f0b592">color ratings can hide real differences</a>.</li>
+      <li><strong>It isn't medical advice.</strong> It can't clear you to race.</li>
+    </ul>
+    <p>The <a href="framework.html" style="color:#f0b592">framework page</a> shows how the scoring works.</p>
+  </div>
+</section>
+
+<section class="g-sec" id="doctor">
+  <div class="wrap">
+    <h2>When to stop and get help</h2>
+    <div class="g-note g-red">
+      <strong>Call 911</strong>
+      <ul>
+        <li>Confusion, slurred speech, a seizure, or passing out</li>
+        <li>Chest pain or pressure</li>
+        <li>Trouble breathing that doesn't ease when you stop</li>
+      </ul>
+      <p>If it's hot and someone is confused, <a href="https://www.cdc.gov/niosh/heat-stress/about/illnesses.html" target="_blank" rel="noopener">treat it as heat stroke</a>. Call, then cool them with cold water right away.</p>
+    </div>
+    <div class="g-note">
+      <strong>Be seen the same day</strong>
+      <ul>
+        <li>Urine the color of cola or tea</li>
+        <li>Muscle pain or weakness that's far worse than you'd expect. With dark urine, these can be <a href="https://www.cdc.gov/niosh/rhabdo/signs-symptoms/index.html" target="_blank" rel="noopener">signs of rhabdo</a>, which can start days after the effort</li>
+        <li>A racing or uneven heartbeat, or nearly fainting</li>
+      </ul>
+    </div>
+    <div class="g-note">
+      <strong>See a doctor before you add training</strong>
+      <ul>
+        <li>Heart disease, kidney disease, or diabetes</li>
+        <li>Past chest pain or fainting during exercise</li>
+      </ul>
+      <p>That follows the <a href="https://doi.org/10.1249/MSS.0000000000000664" target="_blank" rel="noopener">American College of Sports Medicine's screening advice</a>, which looks at symptoms, known disease, how active you are now, and how hard you plan to go.</p>
+    </div>
+    <p>UERA is for getting ready. For problems during an event, there's <a href="https://tk.jcady.org/">Tribal Knowledge</a>, my trail troubleshooting tool.</p>
+  </div>
+</section>
+
+<section class="g-sec">
+  <div class="wrap">
+    <h2>Sources</h2>
+    <ul class="g-src">
+      <li>Health and Safety Executive (UK). <a href="https://www.hse.gov.uk/simple-health-safety/risk/steps-needed-to-manage-risk.htm" target="_blank" rel="noopener">Steps needed to manage risk</a>.</li>
+      <li>National Park Service. <a href="https://www.nps.gov/subjects/policy/upload/RM-50B_Chp46_Operational_Leadership.pdf" target="_blank" rel="noopener">Reference Manual 50B, chapter 46: Operational Leadership</a>.</li>
+      <li>U.S. Coast Guard. <a href="https://www.dco.uscg.mil/Portals/9/DCO%20Documents/National%20Strike%20Force/foscr/ASTFOSCRSeminar/Presentations/Safety/ORM-GAR.pdf" target="_blank" rel="noopener">Operational risk management, GAR worksheet</a>.</li>
+      <li>Cox LA. What's wrong with risk matrices? <em>Risk Analysis</em>, 2008. <a href="https://doi.org/10.1111/j.1539-6924.2008.01030.x" target="_blank" rel="noopener">Abstract</a>.</li>
+      <li>Brill S and others. Self reported medical conditions and allergies in 133,641 Comrades runners. <em>The Physician and Sportsmedicine</em>, 2023. <a href="https://doi.org/10.1080/00913847.2021.2004080" target="_blank" rel="noopener">Abstract</a>. It shows a link, not a cause.</li>
+      <li>Riebe D and others. Updating ACSM's recommendations for exercise preparticipation health screening. <em>Medicine &amp; Science in Sports &amp; Exercise</em>, 2015. <a href="https://doi.org/10.1249/MSS.0000000000000664" target="_blank" rel="noopener">Abstract</a>.</li>
+      <li>Frandsen JSB and others. How much running is too much? <em>British Journal of Sports Medicine</em>, 2025. <a href="https://doi.org/10.1136/bjsports-2024-109380" target="_blank" rel="noopener">Study</a>. It found no link between injuries and growth from week to week.</li>
+      <li>Nielsen RO and others. Excessive progression in weekly running distance. <em>Journal of Orthopaedic &amp; Sports Physical Therapy</em>, 2014. <a href="https://doi.org/10.2519/jospt.2014.5164" target="_blank" rel="noopener">Abstract</a>. The 30% line comes from this early study of 874 new runners. Its finding was a hint, not proof.</li>
+      <li>American Heart Association. <a href="https://www.heart.org/en/health-topics/heart-attack/warning-signs-of-a-heart-attack" target="_blank" rel="noopener">Warning signs of a heart attack</a>.</li>
+      <li>CDC and NIOSH. <a href="https://www.cdc.gov/niosh/heat-stress/about/illnesses.html" target="_blank" rel="noopener">Heat related illnesses</a> and <a href="https://www.cdc.gov/niosh/rhabdo/signs-symptoms/index.html" target="_blank" rel="noopener">signs of rhabdomyolysis</a>.</li>
+      <li>UESCA. <a href="https://uesca.com/stay-in-your-lane" target="_blank" rel="noopener">Stay in your lane</a>.</li>
+      <li>Federal Trade Commission. <a href="https://www.ftc.gov/business-guidance/resources/protecting-personal-information-guide-business" target="_blank" rel="noopener">Protecting personal information: a guide for business</a>.</li>
+    </ul>
+    <p>The advice on when to take UERA, how many things to pick, and who to send an athlete to is my own judgment.</p>
+  </div>
+</section>
+</main>
+
+<section class="g-sec g-dark" style="text-align:center">
+  <div class="wrap">
+    <h2>Ready to take it?</h2>
+    <p style="margin:0 auto 24px">Have your race date handy, and answer for today.</p>
+    <a class="btn" href="https://uera.jcady.org/?coach=jeff">Start UERA</a>
+    <p style="margin:26px auto 0">Something unclear? Write to me at <a href="mailto:coach@jcady.org" style="color:#f0b592">coach@jcady.org</a>.</p>
+  </div>
+</section>
+
+<script data-goatcounter="https://jcady.goatcounter.com/count"
+        async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>

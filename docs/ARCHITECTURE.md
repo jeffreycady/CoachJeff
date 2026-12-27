@@ -12,6 +12,7 @@ The website of Jeff Cady's ultrarunning coaching: who the coach is, how the coac
 |---|---|
 | `index.html` | Home page: about, approach, tools, prices, coach partners, contact form |
 | `framework.html` | How UERA scores, and a live table of its sources |
+| `guide.html` | How to use UERA, for runners and coaches. Its video and pictures (`uera-guide*`) show UERA's screens, so update them when those change |
 | `questions.html` | Every UERA question, answer and source |
 | `partners.html` | What a branded UERA link is, for coaches |
 | `partners-setup.html` | Setup page for branded links. **Not switched on:** it has no setup service behind it and asks coaches to email instead. Search engines are asked to skip it |
