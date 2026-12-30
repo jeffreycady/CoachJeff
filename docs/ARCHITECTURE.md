@@ -1,6 +1,6 @@
 # Architecture
 
-How www.jcady.org is put together, as of December 25, 2026. This repository is public, so this page covers only what the public code and a visitor's browser already show. The diagram is Mermaid and renders on GitHub.
+How www.jcady.org is put together, as of December 30, 2026. This repository is public, so this page covers only what the public code and a visitor's browser already show. The diagram is Mermaid and renders on GitHub.
 
 ## What it is for
 
@@ -10,7 +10,7 @@ The website of Jeff Cady's ultrarunning coaching: who the coach is, how the coac
 
 | File | What it is |
 |---|---|
-| `index.html` | Home page: about, approach, tools, prices, coach partners, contact form |
+| `index.html` | Home page: about, Substack articles and social links, approach, tools, prices, coach partners, contact form |
 | `framework.html` | How UERA scores, and a live table of its sources |
 | `guide.html` | How to use UERA, for runners and coaches. Its video and pictures (`uera-guide*`) show UERA's screens, so update them when those change |
 | `questions.html` | Every UERA question, answer and source |
@@ -18,11 +18,12 @@ The website of Jeff Cady's ultrarunning coaching: who the coach is, how the coac
 | `partners-setup.html` | Setup page for branded links. **Not switched on:** it has no setup service behind it and asks coaches to email instead. Search engines are asked to skip it |
 | `404.html` | Page not found |
 | `theme.css`, `theme.js` | Shared look, light and dark, small icons. See [THEME.md](../THEME.md) |
+| `worker.js` | The only server code: answers `/articles.json` with the newest Substack articles |
 | `build-site.mjs` | Picks the files to publish and writes the security headers and short addresses |
 | `wrangler.jsonc` | Cloudflare settings |
 | `robots.txt`, `sitemap.xml`, `llms.txt` | For search engines and AI crawlers |
 
-There is no server code, no database and no sign-in.
+There is no database and no sign-in, and `worker.js` runs for one address only.
 
 ```mermaid
 flowchart LR
@@ -31,6 +32,8 @@ flowchart LR
     BUILD["build-site.mjs"]
   end
   CF["Cloudflare: static files for www.jcady.org"]
+  WORK["worker.js: /articles.json"]
+  SUB["Substack: public feed of jeffreycady1.substack.com"]
   subgraph Browser["Visitor's browser"]
     PAGE["Pages + theme.js"]
   end
@@ -41,6 +44,7 @@ flowchart LR
   COUNT["GoatCounter: visit counts"]
   FONTS["Google Fonts"]
   SRC --> BUILD -- "dist/" --> CF --> PAGE
+  PAGE -- "reads" --> WORK -- "reads, reused for 30 minutes" --> SUB
   PAGE -- "reads" --> UERA
   PAGE -- "framework and questions pages read" --> RAW
   PAGE -. "visitor sends" .-> FORM
@@ -60,6 +64,8 @@ Two things are read from the UERA repository while a page is open, so they never
 
 - `partners/partners.json` on uera.jcady.org: only coaches with `listed: true`, and only names, links and logos that pass the checks in `index.html`.
 - `questions-and-learning-links.csv`: the numbers and tables on the framework and questions pages.
+
+One thing is read from Substack: `worker.js` takes the title, subtitle, date and address of up to 12 articles from the public feed. The feed only holds published articles, so a scheduled one appears after it publishes and never before. Only addresses on `jeffreycady1.substack.com/p/` are passed on, and the page adds them as text, never as HTML. If Substack can't be read, the strip keeps the two articles written in `index.html`.
 
 ## Build and deploy
 
@@ -82,7 +88,7 @@ Revert the commit on `main` and push. The site is rebuilt from the earlier files
 
 ## Costs and limits
 
-Static files on Cloudflare's free plan. Formspree and GoatCounter have their own limits, and Stripe and TrainingPeaks charge their own fees.
+Cloudflare's free plan. Static files don't count toward its limit; each home page visit can run `worker.js` once, which counts toward the account's 100,000 free requests a day. If that runs out, the strip shows the articles written in `index.html`. Formspree and GoatCounter have their own limits, and Stripe and TrainingPeaks charge their own fees.
 
 ## Known gaps
 

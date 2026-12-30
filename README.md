@@ -5,13 +5,15 @@ The website of Jeff Cady's ultrarunning coaching: who the coach is, how the coac
 **Live site:** https://www.jcady.org (`jcady.org` sends people there)
 **How it all fits together:** [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)
 
-It is plain HTML, CSS and a little JavaScript. There is no server code, no database, no sign-in and no package to install.
+It is plain HTML, CSS and a little JavaScript, plus one small piece of server code (`worker.js`) that reads the titles of Jeff's Substack articles. There is no database, no sign-in and no package to install.
 
 ## Where to change what
 
 | To change | Edit |
 |---|---|
 | The coach's story, approach, prices, contact form | `index.html` |
+| Links to social accounts | `index.html`, in two places: the Follow Along section and the footer |
+| The scrolling Substack articles | Nothing to edit. `worker.js` reads them from Substack's public feed, so a new article shows up within about an hour of publishing |
 | How UERA scores | `framework.html` |
 | How to use UERA, for runners and coaches | `guide.html` (video `uera-guide.mp4`) |
 | UERA's questions, answers, sources and the source table | Not here. They are read live from the question file in the [UERA repository](https://github.com/jeffreycady/Ultra-Event-Readiness-and-Risk-Assessment) |
@@ -28,11 +30,11 @@ It is plain HTML, CSS and a little JavaScript. There is no server code, no datab
     node build-site.mjs
     python3 -m http.server 8080 -d dist
 
-Then open http://localhost:8080. The build needs Node and nothing else. It stops if a page links to a local file that isn't published. There are no other tests, so click through the pages you changed.
+Then open http://localhost:8080. The article strip shows the articles written in `index.html` there, because `/articles.json` only runs on Cloudflare or with `npx wrangler dev`. The build needs Node and nothing else. It stops if a page links to a local file that isn't published. There are no other tests, so click through the pages you changed.
 
 ## Deploy
 
-**A push to `main` goes live by itself.** Cloudflare runs `node build-site.mjs`, then `npx wrangler deploy` (Worker `www-jcady-org`, static files only). A push that changes only `.md` files builds nothing, and pushes to other branches build nothing, so use a branch for work that isn't ready.
+**A push to `main` goes live by itself.** Cloudflare runs `node build-site.mjs`, then `npx wrangler deploy` (Worker `www-jcady-org`: static files, and `worker.js` for `/articles.json`). A push that changes only `.md` files builds nothing, and pushes to other branches build nothing, so use a branch for work that isn't ready.
 
 A new outside script, image source, form or data source is blocked by the browser until it is allowed in `build-site.mjs`. That is the usual reason that something works in a local file and not on the site.
 

@@ -79,6 +79,36 @@
     .about-grid{grid-template-columns:1fr;}
   }
 
+  /* ---------- FOLLOW ALONG: Substack articles and social links ---------- */
+  .articles{
+    list-style:none;margin:0;padding:4px 2px 14px;display:flex;gap:16px;
+    overflow-x:auto;scroll-snap-type:x proximity;overscroll-behavior-x:contain;
+    scrollbar-width:thin;scrollbar-color:var(--line) transparent;
+  }
+  .articles li{flex:0 0 min(84%, 320px);scroll-snap-align:start;display:flex;}
+  .article{
+    display:flex;flex-direction:column;gap:10px;width:100%;min-height:190px;
+    background:var(--paper-2);border:1px solid var(--line-soft);border-top:3px solid var(--accent);
+    border-radius:var(--radius-md);padding:22px;text-decoration:none;
+    transition:border-color .15s ease;
+  }
+  .article:hover{border-color:var(--accent);}
+  .articles:focus-visible, .article:focus-visible, .article-nav button:focus-visible, .social-links a:focus-visible{outline:3px solid var(--accent);outline-offset:-3px;}
+  .article time, .article .more{font-family:'IBM Plex Mono', monospace;font-size:12px;color:var(--ink-soft);}
+  .article h3{font-size:25px;line-height:1.08;overflow-wrap:anywhere;}
+  .article p{margin:0;font-size:15px;line-height:1.45;color:var(--ink-soft);flex:1;}
+  .article .more{color:#a4441a;font-weight:600;}
+  .article.all{background:var(--pine);border-color:var(--pine);border-top-color:var(--accent);color:var(--cream);}
+  .article.all p{color:#d9d2c0;}
+  .article.all .more{color:var(--cream);}
+  .article-nav{display:flex;gap:10px;margin:10px 0 36px;}
+  .article-nav button{
+    min-width:44px;height:44px;padding:0 14px;border-radius:22px;border:1px solid var(--line);
+    background:transparent;color:var(--ink);font-size:13px;
+  }
+  .article-nav button:hover{border-color:var(--accent);color:#a4441a;}
+  .follow-label{font-family:'IBM Plex Mono', monospace;font-size:13px;letter-spacing:0.08em;color:var(--ink-soft);margin:0 0 14px;font-weight:500;}
+
   /* ---------- PHILOSOPHY / SIGNATURE ---------- */
   .process{
     display:flex;align-items:flex-start;justify-content:space-between;
@@ -129,12 +159,16 @@
   .contact-row{display:flex;flex-wrap:wrap;gap:14px;margin-bottom:28px;}
   .social-links{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:24px;}
   .social-links a{
-    font-family:'IBM Plex Mono';font-size:12.5px;letter-spacing:0.05em;text-transform:uppercase;
+    font-family:'IBM Plex Mono', monospace;font-size:12.5px;letter-spacing:0.05em;text-transform:uppercase;
     color:var(--cream);text-decoration:none;
     border:1px solid rgba(247,242,231,0.32);padding:11px 20px;border-radius:22px;
     transition:border-color .15s ease, color .15s ease, background .15s ease;
   }
   .social-links a:hover{border-color:var(--accent);color:var(--accent);background:rgba(203,90,40,0.1);}
+  /* The same links on the light background of the Follow Along section */
+  #follow .social-links{margin:0;}
+  #follow .social-links a{color:var(--ink);border-color:var(--line);}
+  #follow .social-links a:hover{border-color:var(--accent);color:#a4441a;}
   .phone-line{
     font-family:'IBM Plex Mono';font-size:12.5px;color:var(--dim);margin-bottom:20px;
   }
@@ -275,6 +309,52 @@
             <dd>Phoenix trail running scene, Aravaipa race circuit</dd>
           </dl>
         </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="follow">
+    <div class="wrap">
+      <h2 class="section-title">Follow Along</h2>
+      <p class="section-sub">What I'm writing on Substack, and where else to find me.</p>
+
+      <!-- The newest articles come from /articles.json (worker.js). The ones written
+           here show until it answers, and stay if it can't. -->
+      <ul class="articles" id="articles" tabindex="0" aria-label="My Substack articles, newest first">
+        <li><a class="article" href="https://jeffreycady1.substack.com/p/comfort-is-a-lie" target="_blank" rel="noopener">
+          <time datetime="2026-12-29T03:43:00.000Z">Dec 28, 2026</time>
+          <h3>Comfort is a lie</h3>
+          <p>I’m Jeff.</p>
+          <span class="more">Read it on Substack &rarr;</span>
+        </a></li>
+        <li><a class="article" href="https://jeffreycady1.substack.com/p/100-miles-before-50" target="_blank" rel="noopener">
+          <time datetime="2026-12-27T06:38:36.000Z">Dec 26, 2026</time>
+          <h3>100 Miles Before 50</h3>
+          <p>Comfort is a lie, so do something that scares you.</p>
+          <span class="more">Read it on Substack &rarr;</span>
+        </a></li>
+        <li id="allArticles"><a class="article all" href="https://jeffreycady1.substack.com/archive" target="_blank" rel="noopener">
+          <h3>All my articles</h3>
+          <p>Read everything on Substack, and subscribe there to get new ones by email.</p>
+          <span class="more">Open my Substack &rarr;</span>
+        </a></li>
+      </ul>
+      <div class="article-nav" id="articleNav" hidden>
+        <button type="button" data-go="-1" aria-label="Previous article">&larr;</button>
+        <button type="button" data-go="1" aria-label="Next article">&rarr;</button>
+        <button type="button" id="articlePause" hidden>Pause</button>
+      </div>
+
+      <h3 class="follow-label">Find me on</h3>
+      <div class="social-links">
+        <a href="https://www.instagram.com/jeffreycady/" target="_blank" rel="noopener">Instagram</a>
+        <a href="https://www.tiktok.com/@jeffreycady" target="_blank" rel="noopener">TikTok</a>
+        <a href="https://www.threads.com/@jeffreycady" target="_blank" rel="noopener">Threads</a>
+        <a href="https://bsky.app/profile/jeffreycady.bsky.social" target="_blank" rel="noopener">Bluesky</a>
+        <a href="https://www.facebook.com/jeffrey.cady" target="_blank" rel="noopener">Facebook</a>
+        <a href="https://www.facebook.com/profile.php?id=61598230345792" target="_blank" rel="noopener">Race page on Facebook</a>
+        <a href="https://www.linkedin.com/in/jeffreycady/" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="https://jeffreycady1.substack.com/" target="_blank" rel="noopener">Substack</a>
       </div>
     </div>
   </section>
@@ -441,8 +521,13 @@
 
     <div class="social-links">
       <a href="https://www.instagram.com/jeffreycady/" target="_blank" rel="noopener">Instagram</a>
+      <a href="https://www.tiktok.com/@jeffreycady" target="_blank" rel="noopener">TikTok</a>
+      <a href="https://www.threads.com/@jeffreycady" target="_blank" rel="noopener">Threads</a>
+      <a href="https://bsky.app/profile/jeffreycady.bsky.social" target="_blank" rel="noopener">Bluesky</a>
       <a href="https://www.facebook.com/jeffrey.cady" target="_blank" rel="noopener">Facebook</a>
+      <a href="https://www.facebook.com/profile.php?id=61598230345792" target="_blank" rel="noopener">Race page on Facebook</a>
       <a href="https://www.linkedin.com/in/jeffreycady/" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="https://jeffreycady1.substack.com/" target="_blank" rel="noopener">Substack</a>
     </div>
 
     <div class="phone-line">Or call <a href="tel:2068497494">(206) 849-7494</a></div>
@@ -502,6 +587,62 @@
         document.getElementById('partnersSub').textContent = 'Coaches who share the Readiness Check with their athletes. Each link opens UERA with that coach\u2019s name and logo.';
       }
     }).catch(function(){});
+  })();
+
+  // ---- Substack articles ----
+  (function(){
+    var strip = document.getElementById('articles'), all = document.getElementById('allArticles');
+    var nav = document.getElementById('articleNav'), pause = document.getElementById('articlePause');
+    var okUrl = /^https:\/\/jeffreycady1\.substack\.com\/p\/[\w-]+$/;
+    function el(tag, cls, text){ var e=document.createElement(tag); if(cls) e.className=cls; if(text) e.textContent=text; return e; }
+
+    function show(list){
+      var cards = list.filter(function(a){ return a && a.title && okUrl.test(a.url||''); }).map(function(a){
+        var li = el('li'), link = el('a','article'), when = new Date(a.date);
+        link.href = a.url; link.target = '_blank'; link.rel = 'noopener';
+        if(!isNaN(when)){
+          var t = el('time', null, when.toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric',timeZone:'America/Phoenix'}));
+          t.dateTime = a.date; link.appendChild(t);
+        }
+        link.appendChild(el('h3',null,a.title));
+        link.appendChild(el('p',null,a.subtitle));
+        link.appendChild(el('span','more','Read it on Substack \u2192'));
+        li.appendChild(link); return li;
+      });
+      if(!cards.length) return;
+      strip.replaceChildren.apply(strip, cards.concat(all));
+      size();
+    }
+
+    // Moves by one card. Past the last one it goes back to the first.
+    function move(dir){
+      var step = strip.children[0].offsetWidth + 16, max = strip.scrollWidth - strip.clientWidth;
+      var left = strip.scrollLeft + dir * step;
+      if(dir > 0 && strip.scrollLeft >= max - 4) left = 0;
+      if(dir < 0 && strip.scrollLeft <= 4) left = max;
+      strip.scrollTo({left: left, behavior: calm.matches ? 'auto' : 'smooth'});
+    }
+
+    // It moves on by itself every 6 seconds while it's in view, until someone uses it
+    // or presses Pause. Never for people whose device asks for less motion.
+    var calm = matchMedia('(prefers-reduced-motion: reduce)'), playing = !calm.matches, seen = false, over = false;
+    function play(on){ playing = on; pause.textContent = on ? 'Pause' : 'Play'; }
+    function size(){ nav.hidden = strip.scrollWidth <= strip.clientWidth + 4; }
+    nav.addEventListener('click', function(e){
+      var b = e.target.closest('button'); if(!b) return;
+      if(b === pause) play(!playing); else { play(false); move(Number(b.dataset.go)); }
+    });
+    ['pointerdown','wheel','keydown','focusin'].forEach(function(n){ strip.addEventListener(n, function(){ play(false); }, {passive:true}); });
+    strip.addEventListener('pointerenter', function(){ over = true; });
+    strip.addEventListener('pointerleave', function(){ over = false; });
+    pause.hidden = calm.matches;
+    if(window.IntersectionObserver) new IntersectionObserver(function(e){ seen = e[e.length-1].isIntersecting; }, {threshold:0.6}).observe(strip);
+    setInterval(function(){ if(playing && seen && !over && !nav.hidden && !document.hidden) move(1); }, 6000);
+    window.addEventListener('resize', size);
+    size();
+
+    if(window.fetch) fetch('/articles.json').then(function(r){ return r.ok ? r.json() : null; })
+      .then(function(d){ if(d && Array.isArray(d.articles)) show(d.articles); }).catch(function(){});
   })();
 
   // Point Formspree's redirect back at this exact page, whatever domain

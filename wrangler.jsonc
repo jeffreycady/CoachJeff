@@ -1,8 +1,10 @@
 {
-  // www.jcady.org on Cloudflare: static files only, no server code.
+  // www.jcady.org on Cloudflare: static files, plus worker.js for one address,
+  // /articles.json (the Substack articles on the home page).
   // A push to main runs "node build-site.mjs", then "npx wrangler deploy".
   // The bare jcady.org and http:// addresses are sent on by redirect rules on the zone.
   "name": "www-jcady-org",
+  "main": "worker.js",
   "compatibility_date": "2026-12-01",
   // No workers.dev or preview addresses: www.jcady.org is the only way in.
   "workers_dev": false,
@@ -10,6 +12,9 @@
   "routes": [{ "pattern": "www.jcady.org/*", "zone_name": "jcady.org" }],
   "assets": {
     "directory": "./dist",
+    "binding": "ASSETS",
+    // Only this address runs worker.js first. Pages and pictures are served as files.
+    "run_worker_first": ["/articles.json"],
     "html_handling": "none",
     "not_found_handling": "404-page"
   }
