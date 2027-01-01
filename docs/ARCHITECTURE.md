@@ -1,6 +1,6 @@
 # Architecture
 
-How www.jcady.org is put together, as of December 30, 2026. This repository is public, so this page covers only what the public code and a visitor's browser already show. The diagram is Mermaid and renders on GitHub.
+How www.jcady.org is put together, as of January 1, 2027. This repository is public, so this page covers only what the public code and a visitor's browser already show. The diagram is Mermaid and renders on GitHub.
 
 ## What it is for
 
@@ -11,6 +11,7 @@ The website of Jeff Cady's ultrarunning coaching: who the coach is, how the coac
 | File | What it is |
 |---|---|
 | `index.html` | Home page: about, Substack articles and social links, approach, tools, prices, coach partners, contact form |
+| `links.html` | `/links`: one page for social profiles to point to, with every site, account and Facebook page. Its picture is `links-photo.jpg`, cut from `hero-photo-night.jpg`. Social links also stand in `index.html`, in two places |
 | `framework.html` | How UERA scores, and a live table of its sources |
 | `guide.html` | How to use UERA, for runners and coaches. Its video and pictures (`uera-guide*`) show UERA's screens, so update them when those change |
 | `questions.html` | Every UERA question, answer and source |
@@ -65,7 +66,7 @@ Two things are read from the UERA repository while a page is open, so they never
 - `partners/partners.json` on uera.jcady.org: only coaches with `listed: true`, and only names, links and logos that pass the checks in `index.html`.
 - `questions-and-learning-links.csv`: the numbers and tables on the framework and questions pages.
 
-One thing is read from Substack: `worker.js` takes the title, subtitle, date and address of up to 12 articles from the public feed. The feed only holds published articles, so a scheduled one appears after it publishes and never before. Only addresses on `jeffreycady1.substack.com/p/` are passed on, and the page adds them as text, never as HTML. If Substack can't be read, the strip keeps the two articles written in `index.html`.
+One thing is read from Substack: `worker.js` takes the title, subtitle, date and address of up to 12 articles from the public feed. The feed only holds published articles, so a scheduled one appears after it publishes and never before. Only addresses on `jeffreycady1.substack.com/p/` are passed on, and the page adds them as text, never as HTML. If Substack can't be read, the strip keeps the two articles written in `index.html`. `links.html` shows only the newest one, and nothing if it can't be read.
 
 ## Build and deploy
 
@@ -88,7 +89,7 @@ Revert the commit on `main` and push. The site is rebuilt from the earlier files
 
 ## Costs and limits
 
-Cloudflare's free plan. Static files don't count toward its limit; each home page visit can run `worker.js` once, which counts toward the account's 100,000 free requests a day. If that runs out, the strip shows the articles written in `index.html`. Formspree and GoatCounter have their own limits, and Stripe and TrainingPeaks charge their own fees.
+Cloudflare's free plan. Static files don't count toward its limit; each visit to the home page or `/links` can run `worker.js` once, which counts toward the account's 100,000 free requests a day. If that runs out, the strip shows the articles written in `index.html`. Formspree and GoatCounter have their own limits, and Stripe and TrainingPeaks charge their own fees.
 
 ## Known gaps
 

@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jeff Cady — All My Links</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta name="description" content="Everything Jeff Cady does in one place: the race finder, Tribal Knowledge, UERA, ultrarunning coaching, articles, social accounts and security sites.">
+<link rel="canonical" href="https://www.jcady.org/links">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;700;800&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="theme.css">
+<script src="theme.js"></script>
+<style>
+  /* One link for every profile. Most visitors tap through from a phone, so this
+     is one narrow column of big links. To add one, copy an <li>. */
+  .wrap{max-width:600px;padding:0 20px;}
+  .hero{padding:28px 0 26px;}
+  .hero::before{opacity:0.16;} /* the lines run behind the text here */
+  .who{display:flex;align-items:center;gap:18px;}
+  .who img{width:96px;height:96px;border-radius:50%;border:2px solid var(--accent);flex:none;}
+  .hero h1{font-size:44px;line-height:0.95;}
+  .hero p.lead{font-size:16.5px;line-height:1.5;margin:16px 0 0;}
+  main{padding:8px 0 44px;}
+  .group{font-family:'IBM Plex Mono', monospace;font-size:13px;font-weight:600;letter-spacing:0.08em;color:var(--ink-soft);margin:28px 0 12px;}
+  .links{list-style:none;margin:0;padding:0;}
+  .links li + li{margin-top:10px;}
+  .links a{
+    display:flex;align-items:center;gap:14px;min-height:64px;padding:13px 16px;
+    background:var(--paper-2);border:1px solid var(--line-soft);border-left:4px solid var(--accent);
+    border-radius:var(--radius-md);text-decoration:none;transition:border-color .15s ease;
+  }
+  .links a:hover{border-color:var(--accent);}
+  .links .text{flex:1;min-width:0;}
+  .links b{display:block;font-family:'Big Shoulders Display', sans-serif;font-weight:800;font-size:22px;line-height:1.1;letter-spacing:0.02em;text-transform:uppercase;overflow-wrap:anywhere;}
+  .links .about{display:block;font-size:15.5px;line-height:1.4;color:var(--ink-soft);margin-top:3px;}
+  .links .go{font-family:'IBM Plex Mono', monospace;font-size:18px;color:#a4441a;flex:none;}
+  .links [hidden]{display:none;}
+  .end{background:var(--pine);color:#d9d2c0;padding:22px 0;font-family:'IBM Plex Mono', monospace;font-size:12px;}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="who">
+      <img src="links-photo.jpg" alt="Jeff running in the rain at night with a headlamp" width="96" height="96">
+      <h1>Jeff <em>Cady</em></h1>
+    </div>
+    <p class="lead">Ultrarunner and UESCA certified coach in Arizona. Here's where to find me and everything I've built.</p>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+
+    <h2 class="group">Run</h2>
+    <ul class="links">
+      <li><a href="https://races.jcady.org/"><span class="text"><b>Find a race</b><span class="about">Endurance races from a 5K to 300 miles, in one free search.</span></span><span class="go" aria-hidden="true">&rarr;</span></a></li>
+      <li><a href="https://tk.jcady.org/"><span class="text"><b>Tribal Knowledge</b><span class="about">Problems runners actually run into, and what to do. Free, not medical advice.</span></span><span class="go" aria-hidden="true">&rarr;</span></a></li>
+      <li><a href="https://uera.jcady.org/"><span class="text"><b>UERA readiness check</b><span class="about">Are you ready for your next ultra or long hike? See what to fix first. Free.</span></span><span class="go" aria-hidden="true">&rarr;</span></a></li>
+      <li><a href="/"><span class="text"><b>Coaching with me</b><span class="about">One-on-one coaching for beginner and intermediate ultrarunners.</span></span><span class="go" aria-hidden="true">&rarr;</span></a></li>
+    </ul>
+
+    <h2 class="group">Read</h2>
+    <ul class="links">
+      <li><a href="https://jeffreycady1.substack.com/"><span class="text"><b>My Substack</b><span class="about">Articles on running, and on chasing 100 miles before 50.</span></span><span class="go" aria-hidden="true">&rarr;</span></a></li>
+      <!-- Filled from /articles.json (worker.js). It stays hidden if that can't be read. -->
+      <li id="newest" hidden><a href="https://jeffreycady1.substack.com/archive"><span class="text"><b id="newestTitle"></b><span class="about">My newest article.</span></span><span class="go" aria-hidden="true">&rarr;</span></a></li>
+    </ul>
+
+    <h2 class="group">Follow me</h2>
+    <ul class="links">
+      <li><a href="https://www.instagram.com/jeffreycady/"><span class="text"><b>Instagram</b><span class="about">Photos and videos from my runs.</span></span><span class="go" aria-hidden="true">&rarr;</span></a></li>
+      <li><a href="https://www.tiktok.com/@jeffreycady"><span class="text"><b>TikTok</b><span class="about">Short videos on running and the free tools I build.</span></span><span class="go" aria-hidden="true">&rarr;</span></a></li>
+      <li><a href="https://www.threads.com/@jeffreycady"><span class="text"><b>Threads</b><span class="about">Short posts on running and what I'm working on.</span></span><span class="go" aria-hidden="true">&rarr;</span></a></li>
+      <li><a href="https://bsky.app/profile/jeffreycady.bsky.social"><span class="text"><b>Bluesky</b><span class="about">Race site news and new articles.</span></span><span class="go" aria-hidden="true">&rarr;</span></a></li>
+      <li><a href="https://www.linkedin.com/in/jeffreycady/"><span class="text"><b>LinkedIn</b><span class="about">My work in cybersecurity and coaching.</span></span><span class="go" aria-hidden="true">&rarr;</span></a></li>
+      <li><a href="https://github.com/jeffreycady"><span class="text"><b>GitHub</b><span class="about">The code behind some of my sites and free tools.</span></span><span class="go" aria-hidden="true">&rarr;</span></a></li>
+    </ul>
+
+    <h2 class="group">On Facebook</h2>
+    <ul class="links">
+      <li><a href="https://www.facebook.com/jeffrey.cady"><span class="text"><b>Jeff Cady</b><span class="about">My personal profile.</span></span><span class="go" aria-hidden="true">&rarr;</span></a></li>
+      <li><a href="https://www.facebook.com/profile.php?id=61598230345792"><span class="text"><b>Races by JCady</b><span class="about">News from the race finder, with the races I've just added.</span></span><span class="go" aria-hidden="true">&rarr;</span></a></li>
+      <li><a href="https://www.facebook.com/profile.php?id=61598203657824"><span class="text"><b>Tribal Knowledge by JCady</b><span class="about">News from Tribal Knowledge.</span></span><span class="go" aria-hidden="true">&rarr;</span></a></li>
+      <!-- UERA's Facebook page goes here once there is one. -->
+    </ul>
+
+    <h2 class="group">Stay safe online</h2>
+    <ul class="links">
+      <li><a href="https://familysecurityplaybook.com/"><span class="text"><b>Family Security Playbook</b><span class="about">A printed plan for the day a scam call comes, and free help if one just did.</span></span><span class="go" aria-hidden="true">&rarr;</span></a></li>
+      <li><a href="https://business.familysecurityplaybook.com/"><span class="text"><b>Playbooks for organizations</b><span class="about">The same idea for offices, churches, HOAs and credit unions.</span></span><span class="go" aria-hidden="true">&rarr;</span></a></li>
+      <li><a href="https://www.mansiosec.com/"><span class="text"><b>MansioSec</b><span class="about">Software for independent security consultants and small security firms.</span></span><span class="go" aria-hidden="true">&rarr;</span></a></li>
+      <li><a href="https://security.jcady.org/"><span class="text"><b>Jeff Cady Security</b><span class="about">I'm not taking clients at this time. The security check for businesses is free.</span></span><span class="go" aria-hidden="true">&rarr;</span></a></li>
+    </ul>
+
+  </div>
+</main>
+
+<footer class="end"><div class="wrap">&copy; 2027 Jeffrey Cady</div></footer>
+
+<script>
+  // The newest Substack article. Its title is added as text, never as HTML.
+  if(window.fetch) fetch('/articles.json').then(function(r){ return r.ok ? r.json() : null; }).then(function(d){
+    var a = d && Array.isArray(d.articles) && d.articles[0], li = document.getElementById('newest');
+    if(!a || !a.title || !/^https:\/\/jeffreycady1\.substack\.com\/p\/[\w-]+$/.test(a.url||'')) return;
+    document.getElementById('newestTitle').textContent = a.title;
+    li.querySelector('a').href = a.url;
+    li.hidden = false;
+  }).catch(function(){});
+</script>
+<script data-goatcounter="https://jcady.goatcounter.com/count"
+        async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>

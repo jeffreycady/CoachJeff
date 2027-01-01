@@ -9,6 +9,7 @@
 - [How to use UERA](https://www.jcady.org/guide.html): a guide for runners and coaches, with a worked example and a two minute narrated video
 - [Every question, answer and source](https://www.jcady.org/questions.html): the complete UERA question set
 - [For coaches](https://www.jcady.org/partners.html): a branded UERA link with the coach's logo on the start page, results and PDF report
+- [All links](https://www.jcady.org/links): every site, social account and Facebook page of Jeff's, with a short description of each
 - [Articles](https://jeffreycady1.substack.com/): Jeff's writing on Substack
 
 ## Tools
